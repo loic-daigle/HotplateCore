@@ -35,7 +35,7 @@
 
 class Adafruit_MAX31855;
 
-#define HOTPLATECORE_VERSION "1.1.0"
+#define HOTPLATECORE_VERSION "1.2.0"
 
 // How the heater is switched
 enum class HeaterDrive : uint8_t

@@ -4,13 +4,19 @@
 
 using namespace hpc;
 
+// {time s, temp C}. Typical values for each alloy, not one manufacturer's curve:
+// check your paste's datasheet. Soak steps are kept nearly flat (under
+// SOAK_SLOPE_THRESHOLD) so analyzeProfile() reports a Soak phase.
 static const ReflowProfile DEFAULT_PROFILES[HOTPLATE_PROFILE_COUNT] = {
+    // Low-temp bismuth paste: melts at 138 C, peak 180 C
     {"Sn42Bi57Ag1",
      {{0, 25}, {30, 50}, {60, 80}, {90, 110}, {120, 125}, {150, 145}, {180, 180}, {210, 165}, {240, 95}, {270, 25}}},
-    {"Test 1",
-     {{0, 25}, {30, 60}, {60, 100}, {90, 120}, {120, 130}, {150, 150}, {180, 180}, {210, 170}, {240, 100}, {270, 25}}},
-    {"Test 2",
-     {{0, 25}, {30, 40}, {60, 70}, {90, 100}, {120, 110}, {150, 120}, {180, 130}, {210, 140}, {240, 150}, {270, 160}}}};
+    // Leaded paste: melts at 183 C, soak ~150 C, peak 220 C, ~75 s above 183 C
+    {"Sn63Pb37",
+     {{0, 25}, {30, 75}, {75, 150}, {150, 153}, {180, 183}, {210, 215}, {225, 220}, {255, 183}, {285, 120}, {315, 25}}},
+    // Lead-free paste: melts at 217 C, soak ~165 C, peak 245 C, ~65 s above 217 C
+    {"SAC305",
+     {{0, 25}, {30, 75}, {80, 165}, {160, 168}, {210, 217}, {235, 240}, {250, 245}, {275, 217}, {305, 150}, {335, 25}}}};
 
 void HotplateCore::loadDefaultProfiles()
 {

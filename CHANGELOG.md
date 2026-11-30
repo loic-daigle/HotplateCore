@@ -4,10 +4,19 @@ Every board that uses this library gets these changes on its next compile.
 After a change, compile and test each board.
 
 Boards using it:
-- DIY Modified Reflow Hot Plate: `Diy-ESP32-Hotplate/Code/Hotplate_Code_Core`
+- DIY Modified Reflow Hot Plate: `Diy-ESP32-Hotplate/Code/Hotplate_Code`
   (ESP32-S3, mains heater on an SSR, passive buzzer, 320x172, 3 buttons, latchFaults = false)
 - OpenHotplate: `OpenHotplate/firmware/Hotplate`
   (ESP32, DC heater on a MOSFET with PWM, active buzzer, 160x80, 2 buttons, latchFaults = true)
+
+## 1.2.0 (2026-11-30)
+Default profiles 2 and 3 are now real solder pastes instead of "Test 1" and "Test 2":
+- Profile 2, `Sn63Pb37` (leaded): soak ~150 C, peak 220 C at 225 s, ~75 s above 183 C, ends at 315 s
+- Profile 3, `SAC305` (lead-free): soak ~165 C, peak 245 C at 250 s, ~65 s above 217 C, ends at 335 s
+
+Profile names always come from the defaults, but steps saved with the `upload` serial command
+are loaded from flash in their place. A board that had custom steps uploaded to slot 2 or 3 keeps
+those steps under the new name. Upload the steps again, or erase flash, to get the new curves.
 
 ## 1.1.0 (2026-11-11)
 Sounds, told apart by rhythm (works on passive and active buzzers):
